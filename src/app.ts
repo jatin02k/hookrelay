@@ -16,10 +16,6 @@ app.get('/health', (req: Request, res: Response)=>{
     res.status(200).json({status:'ok'})
 });
 
-app.get("/test-error", (req,res,next) => {
-    next(new Error("Something went wrong"))
-});
-
 app.use((req,res)=>{
     res.status(404).json({
         error:{
