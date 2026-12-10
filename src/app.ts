@@ -1,12 +1,14 @@
 import express, { type Request, type Response } from 'express';
 import { reqLogger } from './middleware/request-logger.js';
 import { errorHandler } from './middleware/error-handler.js';
+import endpointRoutes from './modules/endpoints/endpoint.routes.js';
 
 const app = express();
 
 app.use(express.json());
 
 app.use(reqLogger);
+app.use('/endpoints', endpointRoutes)
 
 app.get('/', (req: Request, res: Response)=>{
     console.log('Welcome to HookRelay');
@@ -14,6 +16,9 @@ app.get('/', (req: Request, res: Response)=>{
 })
 app.get('/health', (req: Request, res: Response)=>{
     res.status(200).json({status:'ok'})
+});
+app.get("/test-error", (req, res) => {
+  throw new Error("Test error");
 });
 
 app.use((req,res)=>{
